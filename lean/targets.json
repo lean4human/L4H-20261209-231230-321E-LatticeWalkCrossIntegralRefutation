@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261209-231230-321E-LatticeWalkCrossIntegralRefutation",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Does the following bound hold for every pair of cycle orders and displacements as above and every real $T\\ge 0$?\n\n$$\\left|\\int_0^T F_{n_1,l_1}(t)F_{n_2,l_2}(t)\\,dt\\right|\\le 32n_1\\bigl(n_2\\log n_2\\bigr)^2+32n_2\\bigl(n_1\\log n_1\\bigr)^2.$$",
+          "title": "Dhamapurkar–Deng Conjecture 1 on the quantum walk cross-integral bound for two cycles",
+          "value": "The integral comes from multiplying the two time-dependent sums in the time-averaged transition probability for the quantum walk on the product of two cycles. The paper uses this bound in its proof of Theorem 0.5."
+        },
+        "zh": {
+          "statement": "对满足上述条件的任意一对循环图阶数、任意位移和任意实数 $T\\ge0$，下列不等式是否成立？\n\n$$\\left|\\int_0^T F_{n_1,l_1}(t)F_{n_2,l_2}(t)\\,dt\\right|\\le 32n_1\\bigl(n_2\\log n_2\\bigr)^2+32n_2\\bigl(n_1\\log n_1\\bigr)^2.$$",
+          "title": "Dhamapurkar–Deng 猜想 1（二维情形）：两循环图上量子行走的交叉积分上界",
+          "value": "在两循环图的直积上，量子行走的时间平均转移概率含有两个含时和式乘积的积分。论文在定理 0.5 的证明中使用了这一上界。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shyam Dhamapurkar",
+          "Xiu-Hao Deng"
+        ],
+        "locator": "Conjecture 1, case d = 2, Eq. (15), printed and PDF p. 4, right column. Appendix B, Eq. (B8), printed and PDF p. 9. The root of unity is defined on p. 8.",
+        "path": "README.md",
+        "prior_credit": "Dhamapurkar and Deng pose the bound in Conjecture 1 and support the two-cycle case with simulations in Appendix F. The cited TrureTuring declaration refutes the two-cycle bound at cycle orders 10,000,000,003 and 10,000,000,001, with both displacements equal to 1 and T = 1.",
+        "revision": "756669d5b7e1fdd1dd8be5c0210b55bf5dbb85ea",
+        "sha256": "8a64b5f6b0b9c4b82812714abd1e6cae097914891c2d4d6e376423eab20aa7f3"
+      },
+      "state": "preparing",
+      "target_digest": "57e19989988ac78405175f785f033fb71e25d595eb8359aa11a3ed206af83adb"
+    }
+  }
 }
