@@ -1,0 +1,94 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n_1>n_2$ be odd positive integers with $\\gcd(n_1,n_2)=1$.",
+      "id": "odd-coprime-orders",
+      "lean_fragment": "∀ n₁ n₂ : ℕ, Odd n₁ → Odd n₂ → Nat.Coprime n₁ n₂ → n₂ < n₁ →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $i\\in\\{1,2\\}$, let $l_i\\in\\{0,\\dots,n_i-1\\}$ represent the displacement from $0$ on the cycle $\\mathbb{Z}/n_i\\mathbb{Z}$.",
+      "id": "cycle-displacements",
+      "lean_fragment": "∀ l₁ l₂ : ℕ, l₁ < n₁ → l₂ < n₂ → ∀ T : ℝ, 0 ≤ T →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a positive integer $n$, an integer displacement $l$, and real time $t$, put $w_n=\\exp(2\\pi i/n)$ and define the sum from Eq. (B8).\n\n$$F_{n,l}(t)=\\sum_{\\substack{0\\le j,k<n\\\\ j\\ne k,\\ j+k\\ne n}}\\exp\\!\\left(-it\\sin\\!\\frac{\\pi(j+k)}{n}\\sin\\!\\frac{\\pi(j-k)}{n}\\right) w_n^{\\,l(j-k)}.$$",
+      "id": "root-and-walk-sum",
+      "lean_fragment": "noncomputable def dhamapurkarDengWalkTerm (n : ℕ) (l : ℤ) (t : ℝ) : ℂ :=\n  ∑ j ∈ range n, ∑ k ∈ range n,\n    if j ≠ k ∧ j + k ≠ n then\n      Complex.exp (-(Complex.I * t * Real.sin (Real.pi * (j + k) / n) *\n        Real.sin (Real.pi * ((j : ℝ) - k) / n))) *\n      Complex.exp (2 * Real.pi * Complex.I * l * ((j : ℂ) - k) / n)\n    else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Does the following bound hold for every pair of cycle orders and displacements as above and every real $T\\ge 0$?\n\n$$\\left|\\int_0^T F_{n_1,l_1}(t)F_{n_2,l_2}(t)\\,dt\\right|\\le 32n_1\\bigl(n_2\\log n_2\\bigr)^2+32n_2\\bigl(n_1\\log n_1\\bigr)^2.$$",
+      "id": "uniform-time-and-modulus-bound",
+      "lean_fragment": "∀ T : ℝ, 0 ≤ T →\n      ‖∫ t in (0 : ℝ)..T, dhamapurkarDengWalkTerm n₁ l₁ t * dhamapurkarDengWalkTerm n₂ l₂ t‖ ≤\n        32 * n₁ * (n₂ * Real.log n₂) ^ 2 + 32 * n₂ * (n₁ * Real.log n₁) ^ 2",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-756669d5b7e1fdd1dd8be5c0210b55bf5dbb85ea",
+  "reading": {
+    "en": {
+      "contribution": "The Lean statement makes the uniform time and displacement quantifiers explicit for the two-cycle case and formalizes the complex modulus bound in Eq. (15) using the sum in Eq. (B8).",
+      "credit": "Shyam Dhamapurkar and Xiu-Hao Deng proposed Conjecture 1 in arXiv:2309.16352v1 (2023), p. 4, and gave numerical evidence in Appendix F. The fixed TrureTuring declaration result gives the later formal disproof of the two-cycle bound.",
+      "motivation": "The time-averaged transition probability on the product of two cycles contains the integral of the product of the two time-dependent sums. The authors use their cross-integral estimate in the proof of Theorem 0.5.",
+      "statement": "Does the following bound hold for every pair of cycle orders and displacements as above and every real $T\\ge 0$?\n\n$$\\left|\\int_0^T F_{n_1,l_1}(t)F_{n_2,l_2}(t)\\,dt\\right|\\le 32n_1\\bigl(n_2\\log n_2\\bigr)^2+32n_2\\bigl(n_1\\log n_1\\bigr)^2.$$",
+      "title": "Dhamapurkar–Deng Conjecture 1 on the quantum walk cross-integral bound for two cycles"
+    },
+    "zh": {
+      "contribution": "Lean 将二维情形对终止时间和两个位移的全称量词写明，用式 (B8) 定义含时和式，并将式 (15) 写成复积分模长的上界。",
+      "credit": "Shyam Dhamapurkar 与 Xiu-Hao Deng 在 2023 年的 arXiv:2309.16352v1 第 4 页提出猜想 1，并在附录 F 提供数值证据。之后的二维上界形式化否证归于固定 TrureTuring 声明 result。",
+      "motivation": "两循环图直积上的时间平均转移概率含有两个含时和式乘积的积分。作者在定理 0.5 的证明中使用了所猜测的交叉积分上界。",
+      "statement": "对满足上述条件的任意一对循环图阶数、任意位移和任意实数 $T\\ge0$，下列不等式是否成立？\n\n$$\\left|\\int_0^T F_{n_1,l_1}(t)F_{n_2,l_2}(t)\\,dt\\right|\\le 32n_1\\bigl(n_2\\log n_2\\bigr)^2+32n_2\\bigl(n_1\\log n_1\\bigr)^2.$$",
+      "title": "Dhamapurkar–Deng 猜想 1（二维情形）：两循环图上量子行走的交叉积分上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-231230-321E-LatticeWalkCrossIntegralRefutation",
+  "review_scope": {
+    "boundary_cases": "Zero displacements are allowed. At T = 0 the integral vanishes. If n₂ = 1 the sum has no included pair and log 1 = 0. These cases agree with the formulas in the frozen statement.",
+    "correspondence": {
+      "conclusion": "The norm encloses the entire integral over 0 to T of the product of the two sums. It is at most 32 n₁ (n₂ log n₂)² + 32 n₂ (n₁ log n₁)² with natural logarithms.",
+      "correspondence": "The finite ranges, excluded index pairs, signs and integer root power match Eq. (B8). The interval, product, norm and two log-square terms match Eq. (15) with its printed absolute-value bars.",
+      "definitions": "Use l = q − p in the sum printed in Eq. (B8) on p. 9 with the p. 8 root w = exp(2πi/n). The two exponentials in the Lean summand represent the time phase and the integer root power.",
+      "hypotheses": "The target quantifies over odd positive n₁ > n₂ with gcd(n₁,n₂) = 1, each displacement represented by an integer from 0 through nᵢ − 1, and every real T ≥ 0.",
+      "reviewer": "site-review-yxSG5akj_dCtJssElcF55Kopr25PYV66P9V4MrSTkWk",
+      "scope": "The registration covers Conjecture 1 at d = 2 as explicitly printed in Eq. (15). The higher-dimensional Eq. (14), Theorem 0.5 and Conjecture 2 each have their own hypotheses and conclusions.",
+      "source_statement": "Dhamapurkar and Deng, arXiv:2309.16352v1, p. 4 right column, Conjecture 1 specialized to two cycles in Eq. (15). Eq. (9) supplies the start and end vertices and Appendix B supplies the summand."
+    },
+    "dependencies": "Target.lean imports Mathlib for finite sums, real sine and log, complex exponential and norm, and the interval integral. The source correspondence uses p. 4 Eqs. (9), (10) and (15) and Appendix B pp. 8–9.",
+    "domains": "Cycle orders are natural numbers and oddness gives positivity. The helper takes an integer displacement and real time and returns a complex sum. The target takes the unique natural residue representatives.",
+    "nonvacuity": "The hypotheses admit n₁ = 5 and n₂ = 3, displacements l₁ = l₂ = 1 and T = 1. Both index ranges contain pairs permitted by Eq. (B8).",
+    "preparer": "site-publication-756669d5b7e1fdd1dd8be5c0210b55bf5dbb85ea",
+    "reviewer": "site-review-yxSG5akj_dCtJssElcF55Kopr25PYV66P9V4MrSTkWk",
+    "source_sha256": "8a64b5f6b0b9c4b82812714abd1e6cae097914891c2d4d6e376423eab20aa7f3",
+    "target_digest": "57e19989988ac78405175f785f033fb71e25d595eb8359aa11a3ed206af83adb"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shyam Dhamapurkar",
+      "Xiu-Hao Deng"
+    ],
+    "locator": "Conjecture 1, case d = 2, Eq. (15), printed and PDF p. 4, right column. Appendix B, Eq. (B8), printed and PDF p. 9. The root of unity is defined on p. 8.",
+    "path": "README.md",
+    "prior_credit": "Dhamapurkar and Deng pose the bound in Conjecture 1 and support the two-cycle case with simulations in Appendix F. The cited TrureTuring declaration refutes the two-cycle bound at cycle orders 10,000,000,003 and 10,000,000,001, with both displacements equal to 1 and T = 1.",
+    "revision": "756669d5b7e1fdd1dd8be5c0210b55bf5dbb85ea",
+    "sha256": "8a64b5f6b0b9c4b82812714abd1e6cae097914891c2d4d6e376423eab20aa7f3"
+  },
+  "source_digest": "8a64b5f6b0b9c4b82812714abd1e6cae097914891c2d4d6e376423eab20aa7f3",
+  "sources": {
+    "README.md": {
+      "sha256": "8a64b5f6b0b9c4b82812714abd1e6cae097914891c2d4d6e376423eab20aa7f3"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Finset\n\n/-- The time-dependent sum in Dhamapurkar–Deng, Eq. (B8). -/\nnoncomputable def dhamapurkarDengWalkTerm (n : ℕ) (l : ℤ) (t : ℝ) : ℂ :=\n  ∑ j ∈ range n, ∑ k ∈ range n,\n    if j ≠ k ∧ j + k ≠ n then\n      Complex.exp (-(Complex.I * t * Real.sin (Real.pi * (j + k) / n) *\n        Real.sin (Real.pi * ((j : ℝ) - k) / n))) *\n      Complex.exp (2 * Real.pi * Complex.I * l * ((j : ℂ) - k) / n)\n    else 0\n\n/-- Conjecture 1 for two cycles, Eq. (15). -/\ndef wishpool_target_prop : Prop :=\n  ∀ n₁ n₂ : ℕ, Odd n₁ → Odd n₂ → Nat.Coprime n₁ n₂ → n₂ < n₁ →\n    ∀ l₁ l₂ : ℕ, l₁ < n₁ → l₂ < n₂ → ∀ T : ℝ, 0 ≤ T →\n      ‖∫ t in (0 : ℝ)..T, dhamapurkarDengWalkTerm n₁ l₁ t * dhamapurkarDengWalkTerm n₂ l₂ t‖ ≤\n        32 * n₁ * (n₂ * Real.log n₂) ^ 2 + 32 * n₂ * (n₁ * Real.log n₁) ^ 2\n",
+    "state": "preparing",
+    "target_digest": "57e19989988ac78405175f785f033fb71e25d595eb8359aa11a3ed206af83adb"
+  },
+  "target_id": "proposition"
+}
