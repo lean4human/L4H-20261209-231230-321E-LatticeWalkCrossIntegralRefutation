@@ -24,6 +24,30 @@
           "value": "在两循环图的直积上，量子行走的时间平均转移概率含有两个含时和式乘积的积分。论文在定理 0.5 的证明中使用了这一上界。"
         }
       },
+      "review": {
+        "boundary_cases": "Zero displacements are allowed. At T = 0 the integral vanishes. If n₂ = 1 the sum has no included pair and log 1 = 0. These cases agree with the formulas in the frozen statement.",
+        "correspondence": {
+          "conclusion": "The norm encloses the entire integral over 0 to T of the product of the two sums. It is at most 32 n₁ (n₂ log n₂)² + 32 n₂ (n₁ log n₁)² with natural logarithms.",
+          "correspondence": "The finite ranges, excluded index pairs, signs and integer root power match Eq. (B8). The interval, product, norm and two log-square terms match Eq. (15) with its printed absolute-value bars.",
+          "definitions": "Use l = q − p in the sum printed in Eq. (B8) on p. 9 with the p. 8 root w = exp(2πi/n). The two exponentials in the Lean summand represent the time phase and the integer root power.",
+          "hypotheses": "The target quantifies over odd positive n₁ > n₂ with gcd(n₁,n₂) = 1, each displacement represented by an integer from 0 through nᵢ − 1, and every real T ≥ 0.",
+          "reviewer": "site-review-yxSG5akj_dCtJssElcF55Kopr25PYV66P9V4MrSTkWk",
+          "scope": "The registration covers Conjecture 1 at d = 2 as explicitly printed in Eq. (15). The higher-dimensional Eq. (14), Theorem 0.5 and Conjecture 2 each have their own hypotheses and conclusions.",
+          "source_statement": "Dhamapurkar and Deng, arXiv:2309.16352v1, p. 4 right column, Conjecture 1 specialized to two cycles in Eq. (15). Eq. (9) supplies the start and end vertices and Appendix B supplies the summand."
+        },
+        "dependencies": "Target.lean imports Mathlib for finite sums, real sine and log, complex exponential and norm, and the interval integral. The source correspondence uses p. 4 Eqs. (9), (10) and (15) and Appendix B pp. 8–9.",
+        "domains": "Cycle orders are natural numbers and oddness gives positivity. The helper takes an integer displacement and real time and returns a complex sum. The target takes the unique natural residue representatives.",
+        "evidence": {
+          "audit_sha256": "7b26204363ac5cb8e9e4f08bed8b99d6600697a614158c6d6ce021aa6ec0325b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "81a1d17701a45d4478c13631c488f7fb3b5f12d5feebca329c4002d9a12a9455"
+        },
+        "nonvacuity": "The hypotheses admit n₁ = 5 and n₂ = 3, displacements l₁ = l₂ = 1 and T = 1. Both index ranges contain pairs permitted by Eq. (B8).",
+        "preparer": "site-publication-756669d5b7e1fdd1dd8be5c0210b55bf5dbb85ea",
+        "reviewer": "site-review-yxSG5akj_dCtJssElcF55Kopr25PYV66P9V4MrSTkWk",
+        "source_sha256": "8a64b5f6b0b9c4b82812714abd1e6cae097914891c2d4d6e376423eab20aa7f3",
+        "target_digest": "57e19989988ac78405175f785f033fb71e25d595eb8359aa11a3ed206af83adb"
+      },
       "source": {
         "authors": [
           "Shyam Dhamapurkar",
@@ -35,7 +59,7 @@
         "revision": "756669d5b7e1fdd1dd8be5c0210b55bf5dbb85ea",
         "sha256": "8a64b5f6b0b9c4b82812714abd1e6cae097914891c2d4d6e376423eab20aa7f3"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "57e19989988ac78405175f785f033fb71e25d595eb8359aa11a3ed206af83adb"
     }
   }

@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Strict order excludes equal sizes and oddness excludes zero. At n₂ = 1 the finite-sum formula still applies and the corresponding factor vanishes.",
+      "clause": "odd-coprime-orders",
+      "conclusion": "These hypotheses select the pairs for the two coefficients and the two summation ranges in Eq. (15).",
+      "definitions": "The two orders are the sizes of Z/n₁Z and Z/n₂Z. Nat.Coprime is the natural-number gcd-one predicate.",
+      "dependencies": "This clause uses natural-number oddness, order and coprimality from Mathlib. Its source anchors are the p. 4 lead-in and the opening sentence of Conjecture 1.",
+      "hypotheses": "The p. 4 lead-in and Conjecture 1 both impose oddness and relative primality. Lean Odd on ℕ also entails strict positivity.",
+      "nonvacuity": "The orders n₁ = 5 and n₂ = 3 are odd and coprime and satisfy the required strict order.",
+      "quantifiers": "Conjecture 1 uses descending cycle orders. Its two-cycle specialization ranges over every ordered pair n₁ > n₂.",
+      "scope_and_credit": "Dhamapurkar and Deng give these arithmetic conditions in Conjecture 1. The n₂ > 91 condition belongs to their separate statement of Theorem 0.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The ranges include lᵢ = 0 and lᵢ = nᵢ − 1. The cycle of order one admits exactly the displacement zero.",
+      "clause": "cycle-displacements",
+      "conclusion": "The bound is uniform over those coordinate choices. Each displacement is cast to the integer argument of its corresponding walk sum.",
+      "definitions": "The p. 4 starting vertex is (0,0) and the final vertex is (l₁,l₂). In Eq. (B8) the exponent uses the displacement q − p, so its displacement equals lᵢ for factor i.",
+      "dependencies": "Eq. (9) gives the two coordinate labels and Eq. (B8) supplies q − p. Replacing a representative by l + n preserves the integer power since wₙⁿ = 1.",
+      "hypotheses": "Each representative is nonnegative and strictly below its own cycle order. Both coordinates can be chosen independently.",
+      "nonvacuity": "The orders 5 and 3 admit both zero and nonzero coordinate displacements, including (1,1).",
+      "quantifiers": "For each ordered pair of sizes, the target ranges independently over every l₁ < n₁ and every l₂ < n₂ in ℕ.",
+      "scope_and_credit": "The source vertex and displacement convention comes from Dhamapurkar and Deng on p. 4 and in Appendix B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At t = 0 the time phase is one. At l = 0 the root multiplier is one. For n = 1 both ranges contain only zero and the diagonal pair contributes zero.",
+      "clause": "root-and-walk-sum",
+      "conclusion": "The helper returns the complex sum. The real cast in j − k preserves the phase sign when j < k, and the complex cast preserves the corresponding root exponent.",
+      "definitions": "Eq. (B8) uses exp(−it sin(π(j+k)/n) sin(π(j−k)/n)) with wₙ raised to l(j−k). Lean writes this root power as exp(2πi l(j−k)/n).",
+      "dependencies": "The root is printed on p. 8 and the time phase uses Eq. (B8) on p. 9. The half-time factors in p. 4 Eq. (9) explain the phase coefficient used here.",
+      "hypotheses": "The source excludes j = k and j + k = n. Lean selects exactly the remaining pairs with the conjunction in the conditional after the two finite ranges.",
+      "nonvacuity": "For n = 3 the pair (j,k) = (0,1) lies in the ranges and satisfies both exclusions, giving a unit-modulus summand.",
+      "quantifiers": "For each n, integer l and real t in the displayed definition, the sum ranges over ordered pairs of integers j and k from 0 through n − 1.",
+      "scope_and_credit": "The helper implements the Appendix B time-dependent part with the sign and scaling printed in Eq. (B8), using the displacement convention on p. 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At T = 0 the modulus is zero. Both terms on the right are nonnegative since the cycle orders are positive and the factors in parentheses are squared.",
+      "clause": "uniform-time-and-modulus-bound",
+      "conclusion": "The proposition uses ≤ with the two terms 32 n₁ (n₂ log n₂)² and 32 n₂ (n₁ log n₁)². Lean Real.log matches the natural logarithm in the frozen assumptions.",
+      "definitions": "The time-dependent factors are multiplied before integrating from 0 to T. The norm of the resulting complex number is the modulus printed in Eq. (15).",
+      "dependencies": "Eq. (15) supplies the displayed coefficients, modulus and integration limits. Mathlib supplies the complex norm, interval integral and the real logarithm.",
+      "hypotheses": "Time starts at zero as in Eq. (9). Lean retains every T ≥ 0, including the endpoint by the degenerate integral convention.",
+      "nonvacuity": "Positive times such as T = 1 with cycle orders 5 and 3 and both displacements 1 satisfy all the quantified premises.",
+      "quantifiers": "After choosing the orders and displacements, the target takes every nonnegative real T. Eq. (15) gives the bound with T free and Appendix F describes variation with T.",
+      "scope_and_credit": "Dhamapurkar and Deng propose this bound in Conjecture 1 and give simulations in Appendix F. The fixed TrureTuring result refutes the universal two-cycle inequality.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "81a1d17701a45d4478c13631c488f7fb3b5f12d5feebca329c4002d9a12a9455",
+  "repository": "lean4human/L4H-20261209-231230-321E-LatticeWalkCrossIntegralRefutation",
+  "reviewer_operation": "site-review-yxSG5akj_dCtJssElcF55Kopr25PYV66P9V4MrSTkWk",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Target.lean cover the arithmetic hypotheses in the opening of Conjecture 1, the two residue displacements and time interval from Eqs. (9)–(10), the p. 8 root of unity and the complete Eq. (B8) sum, and the modulus and both coefficients of Eq. (15). The PDF prints absolute-value bars around the integral that are lost in the archived layout text. Appendix F treats T as variable and presents numerical evidence. The target is the d = 2 case explicitly labeled by the authors on p. 4.",
+  "source_digest": "8a64b5f6b0b9c4b82812714abd1e6cae097914891c2d4d6e376423eab20aa7f3",
+  "target_id": "proposition"
+}
